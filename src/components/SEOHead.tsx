@@ -17,6 +17,9 @@ interface SEOHeadProps {
   type?: "website" | "article";
   noindex?: boolean;
   structuredData?: object[];
+  /** Overrides the router path for canonical/schema, e.g. "/blog/x/" keeps its trailing slash */
+  path?: string;
+  imageAlt?: string;
 }
 
 const SEOHead = ({
@@ -27,15 +30,17 @@ const SEOHead = ({
   type = "website",
   noindex = false,
   structuredData = [],
+  path,
+  imageAlt = `${SITE_NAME} — rooftop craft brewery in BTM Layout, Bengaluru`,
 }: SEOHeadProps) => {
   const { pathname } = useLocation();
-  const canonical = canonicalUrl(pathname);
+  const canonical = canonicalUrl(path ?? pathname);
   const ogImage = absoluteUrl(image);
   const robots = noindex
     ? "noindex, nofollow"
     : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
-  const schema = buildSchemaGraph(pathname, structuredData);
+  const schema = buildSchemaGraph(path ?? pathname, structuredData);
 
   return (
     <Helmet>
@@ -58,7 +63,7 @@ const SEOHead = ({
       <meta property="og:locale" content="en_IN" />
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:secure_url" content={ogImage} />
-      <meta property="og:image:alt" content={`${SITE_NAME} — rooftop craft brewery in BTM Layout, Bengaluru`} />
+      <meta property="og:image:alt" content={imageAlt} />
       <meta property="og:image:width" content="1920" />
       <meta property="og:image:height" content="1080" />
 

@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import BrandLogo from "@/components/BrandLogo";
 import { RESERVATION_LINK } from "@/lib/constants";
+import { blogPosts } from "@/lib/blog";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -22,6 +23,8 @@ const Navigation = () => {
     { name: "About", href: "/about" },
     { name: "Our Brews", href: "/our-brews" },
     { name: "Media", href: "/media" },
+    // Blog shows only once a post exists, so the nav never leads to an empty page.
+    ...(blogPosts.length ? [{ name: "Blog", href: "/blog/" }] : []),
   ];
 
   return (
