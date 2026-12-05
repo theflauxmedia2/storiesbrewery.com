@@ -1,0 +1,27 @@
+{
+  "slug": "welcome-to-the-stories-brewery-kitchen-blog",
+  "title": "Welcome to the Stories Brewery & Kitchen blog",
+  "heroTitle": "Welcome to our blog",
+  "description": "The Stories Brewery & Kitchen blog: news from our team, new dishes and drinks, events and tips for planning your next visit, all in one place.",
+  "datePublished": "2026-12-05",
+  "image": "/blogs/rooftop-dining.webp",
+  "imageAlt": "Open-air dining deck with plants and string lights at dusk",
+  "keywords": [
+    "stories brewery and kitchen blog"
+  ],
+  "sections": [
+    {
+      "heading": "What you will find on the Stories Brewery & Kitchen blog",
+      "paragraphs": [
+        "Short reads on new dishes and drinks, upcoming events and what is happening at our venue.",
+        "Every post is based on details our team has confirmed."
+      ]
+    },
+    {
+      "heading": "Plan your visit",
+      "paragraphs": [
+        "For timings, menus and bookings, see the other pages of this website. New posts appear on this page as they are published."
+      ]
+    }
+  ]
+}
