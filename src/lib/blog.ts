@@ -75,6 +75,9 @@ export const getBlogPost = (slug: string) => blogPosts.find((p) => p.slug === sl
 
 export const postPath = (p: BlogPost) => `/blog/${p.slug}/`;
 
-// UTC so the day never shifts with the reader's (or the build machine's) time zone.
-export const formatPostDate = (d: string) =>
-  new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// "2026-12-05" -> "5 December 2026". Built by hand: toLocaleDateString differs between Node (prerender) and browsers.
+export const formatPostDate = (d: string) => {
+  const [y, m, day] = d.split("-").map(Number);
+  return `${day} ${MONTHS[m - 1]} ${y}`;
+};

@@ -22,8 +22,8 @@ const BlogList = () => (
     <div className="min-h-screen bg-background">
       <Navigation />
       <main className="pt-20">
-        <header className="py-12 sm:py-16 px-4 lg:px-8 bg-gradient-to-b from-background to-secondary/10">
-          <div className="container mx-auto max-w-4xl text-center">
+        <header className="py-12 sm:py-16 bg-gradient-to-b from-background to-secondary/10">
+          <div className="container mx-auto max-w-4xl px-4 lg:px-8 text-center">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground mb-4 sm:mb-6">Blog</h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
               Craft beer, food and rooftop evenings at Stories Brewery &amp; Kitchen, BTM Layout.
@@ -31,8 +31,8 @@ const BlogList = () => (
           </div>
         </header>
 
-        <section className="py-12 sm:py-16 px-4 lg:px-8">
-          <div className="container mx-auto max-w-6xl">
+        <section className="py-12 sm:py-16">
+          <div className="container mx-auto max-w-6xl px-4 lg:px-8">
             {blogPosts.length === 0 ? (
               <p className="text-center text-muted-foreground">New stories from our rooftop are on their way.</p>
             ) : (
