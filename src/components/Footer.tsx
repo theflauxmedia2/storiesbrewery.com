@@ -14,7 +14,8 @@ const Footer = () => {
   const quickLinks = [
     { name: "About Us", href: "/about" },
     { name: "Our Brews", href: "/our-brews" },
-    { name: "Media", href: "/media" }
+    { name: "Media", href: "/media" },
+    { name: "Blog", href: "/blog/" }
   ];
 
   return (
