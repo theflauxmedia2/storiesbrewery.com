@@ -1,6 +1,6 @@
 import { ArrowLeft, Calendar } from "lucide-react";
 import { useParams } from "react-router-dom";
-import { BlogButton, Linked } from "@/components/BlogBits";
+import { BlogButtons, Linked } from "@/components/BlogBits";
 import Navigation from "@/components/Navigation";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import Footer from "@/components/Footer";
@@ -80,7 +80,7 @@ const BlogPost = () => {
                         {section.list.map((item, j) => <li key={j}><Linked text={item} /></li>)}
                       </ul>
                     ) : null}
-                    <BlogButton button={section.button} />
+                    <BlogButtons buttons={section.buttons} />
                   </section>
                 ))}
               </div>
