@@ -6,6 +6,7 @@ export type BlogSection = {
   heading: string;
   paragraphs: string[];
   list?: string[];
+  button?: { label: string; url: string };
 };
 
 export type BlogPost = {

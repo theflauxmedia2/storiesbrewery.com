@@ -1,5 +1,6 @@
 import { ArrowLeft, Calendar } from "lucide-react";
 import { useParams } from "react-router-dom";
+import { BlogButton, Linked } from "@/components/BlogBits";
 import Navigation from "@/components/Navigation";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import Footer from "@/components/Footer";
@@ -72,13 +73,14 @@ const BlogPost = () => {
                   <section key={i} className="mb-10">
                     <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">{section.heading}</h2>
                     {section.paragraphs.map((text, j) => (
-                      <p key={j} className="text-base sm:text-lg text-foreground/80 leading-relaxed mb-4">{text}</p>
+                      <p key={j} className="text-base sm:text-lg text-foreground/80 leading-relaxed mb-4"><Linked text={text} /></p>
                     ))}
                     {section.list?.length ? (
                       <ul className="list-disc pl-6 space-y-2 text-base sm:text-lg text-foreground/80 leading-relaxed marker:text-accent">
-                        {section.list.map((item, j) => <li key={j}>{item}</li>)}
+                        {section.list.map((item, j) => <li key={j}><Linked text={item} /></li>)}
                       </ul>
                     ) : null}
+                    <BlogButton button={section.button} />
                   </section>
                 ))}
               </div>

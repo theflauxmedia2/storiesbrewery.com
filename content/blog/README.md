@@ -14,6 +14,8 @@ Fields (all required unless marked optional):
 - `keywords` — a list of phrases.
 - `sections` — a non-empty list of `{ "heading": "…", "paragraphs": ["…"], "list": ["…"] }`.
   `list` is optional; `paragraphs` may be empty when the section has a `list`.
+  A section may also have `"button": { "label": "Book a table", "url": "https://…" }` (https only), shown under its text.
+  Bare web addresses in the text become links.
 
 Text is shown as plain text (no HTML, no placeholders). Files whose name starts with `_` are ignored.
 A missing field, invalid JSON, a slug/file-name mismatch, a bad date, an empty section or an image that is not in
